@@ -49,7 +49,7 @@ GREEN = "\033[92m"
 RED   = "\033[91m"
 RESET = "\033[0m"
 
-color_fn = lambda s,w:f"{GREEN if s else RED}{f"{str(s):>{w}}"}{RESET}"
+color_fn = lambda s,w:f'{GREEN if s else RED}{f"{str(s):>{w}}"}{RESET}'
 
 if __name__ == "__main__":
     import argparse
@@ -78,9 +78,9 @@ if __name__ == "__main__":
         print(
             f"{row.n:>5d} "
             f"{int(d):>90d} "
-            f"{color_fn(d > d_prev, 8)} "
-            f"{color_fn(d == row.D, 14)} "
-            f"{color_fn(d_prev == row.D_prev, 24)}")
+            f"{color_fn(int(d) > int(d_prev), 8)} "
+            f"{color_fn(int(d) == int(row.D), 14)} "
+            f"{color_fn(int(d_prev) == int(row.D_prev), 24)}")
 
         if args.output is not None:
             np.save(os.path.join(args.output, f"{row.n}.npy"), mat)
